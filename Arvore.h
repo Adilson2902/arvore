@@ -1,6 +1,7 @@
 #pragma once
 #include <memory>
 #include <stack>
+#include <queue>
 #include <utility>
 #include <vector>
 
@@ -33,7 +34,30 @@ public:
         return true;
     }
 
-    bool contem(int numero) { return static_cast<bool>(localizar(numero)); }
+    bool contem(int numero) const {
+        const No* atual = raiz.get();
+        while (atual && atual->numero != numero)
+            atual = (numero < atual->numero ? atual->esquerda : atual->direita).get();
+        return atual != nullptr;
+    }
+
+    // Uma rodada por nível. Apenas o tamanho inicial da fila pertence ao nível atual.
+    std::vector<std::vector<int>> niveis() const {
+        std::vector<std::vector<int>> resultado;
+        std::queue<const No*> fila;
+        if (raiz) fila.push(raiz.get());
+        while (!fila.empty()) {
+            resultado.emplace_back();
+            for (auto n = fila.size(); n > 0; --n) {
+                const auto* no = fila.front();
+                fila.pop();
+                resultado.back().push_back(no->numero);
+                if (no->esquerda) fila.push(no->esquerda.get());
+                if (no->direita) fila.push(no->direita.get());
+            }
+        }
+        return resultado;
+    }
 
     bool remover(int numero) {
         Elo* elo = &localizar(numero);

@@ -4,6 +4,12 @@
 
 Exercício de inserção e consulta de inteiros com nós ligados por ponteiros. Uma pilha auxiliar permite estudar percursos iterativos da árvore.
 
+## Percurso em largura
+
+A opção 9 exibe cada nível da esquerda para a direita e calcula a altura em arestas. Uma raiz sem filhos tem altura zero. A árvore vazia recebe uma mensagem própria. A fila de trabalho guarda no máximo dois níveis consecutivos, sem recursão.
+
+Para testar, use `g++ -std=c++14 teste.cpp -o teste && ./teste`.
+
 ## Por onde começar
 
 - [main.cpp](./main.cpp)
@@ -17,7 +23,7 @@ g++ -std=c++14 -Wall main.cpp -o arvore
 
 ## Como conferir
 
-Pela opção 1, insira 8, 3 e 10. Compare a consulta em ordem (3, 8, 10) com a pré-ordem (8, 3, 10). Use 8 para sair. As rotinas de remoção e liberação de memória merecem revisão antes de reutilizar o código.
+Pela opção 1, insira 8, 3 e 10. Compare a consulta em ordem (3, 8, 10) com a pré-ordem (8, 3, 10). Use 8 para sair. Compare os níveis antes e depois de remover a raiz com a opção 6.
 
 ## Explorador de árvores
 
